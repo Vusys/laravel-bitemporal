@@ -96,7 +96,7 @@ Also readable directly in [`docs/`](docs/README.md):
 ## Requirements
 
 - PHP 8.4+
-- Laravel 11 / 12 / 13
+- Laravel 11 / 12 / 13 (on PHP 8.6, Laravel 13 only)
 - PostgreSQL, MySQL/MariaDB, or SQLite
 
 ## Status

@@ -11,12 +11,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.4', '8.5']
+        php: ['8.4', '8.5', '8.6']
         laravel: ['11.*', '12.*', '13.*']
         db: [sqlite, mysql, mariadb, pgsql]
         exclude:
           - laravel: '13.*'
             php: '8.4'
+          # Laravel 11 and 12 are EOL and not PHP 8.6-clean (ArraySessionHandler lacks
+          # create_sid(), the Container calls spl_object_hash()), so 8.6 is Laravel 13 only.
+          - laravel: '11.*'
+            php: '8.6'
+          - laravel: '12.*'
+            php: '8.6'
 
     name: PHP ${{ matrix.php }} · Laravel ${{ matrix.laravel }} · ${{ matrix.db }}
 
