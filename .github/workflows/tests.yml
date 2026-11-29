@@ -17,7 +17,7 @@ jobs:
         exclude:
           - laravel: '13.*'
             php: '8.4'
-          # Laravel 11 and 12 are EOL and not PHP 8.6-clean (ArraySessionHandler lacks
+          # Laravel 11 is EOL and 12 gets security fixes only, and neither is PHP 8.6-clean (ArraySessionHandler lacks
           # create_sid(), the Container calls spl_object_hash()), so 8.6 is Laravel 13 only.
           - laravel: '11.*'
             php: '8.6'
