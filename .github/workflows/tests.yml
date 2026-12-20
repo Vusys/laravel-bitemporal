@@ -7,6 +7,12 @@ on:
 
 jobs:
   test:
+    # Laravel 10 and 11 get no more security fixes, and Composer now blocks
+    # every release of them over published advisories. The package still
+    # declares support, so only those lanes opt out of the block; newer
+    # lanes keep it.
+    env:
+      COMPOSER_NO_SECURITY_BLOCKING: ${{ (startsWith(matrix.laravel, '10.') || startsWith(matrix.laravel, '11.')) && '1' || '0' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
